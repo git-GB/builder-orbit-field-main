@@ -1,0 +1,109 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   */
+  :root {
+    /* Cream background and deep brown foreground */
+    --background: 36 45% 97%; /* #FAF7F2 */
+    --foreground: 25 35% 18%; /* deep brown text */
+
+    --card: 36 45% 98%;
+    --card-foreground: 25 35% 18%;
+
+    --popover: 36 45% 98%;
+    --popover-foreground: 25 35% 18%;
+
+    --primary: 25 76% 31%; /* #8B4513 */
+    --primary-foreground: 36 45% 97%;
+
+    --secondary: 96 21% 61%; /* #9CAF88 */
+    --secondary-foreground: 25 35% 18%;
+
+    --muted: 60 56% 91%; /* #F5F5DC */
+    --muted-foreground: 25 20% 35%;
+
+    --accent: 43 74% 49%; /* #DAA520 */
+    --accent-foreground: 36 45% 98%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 36 45% 98%;
+
+    --border: 33 30% 85%;
+    --input: 33 30% 85%;
+    --ring: 43 74% 49%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar tokens (kept for compatibility) */
+    --sidebar-background: 36 45% 97%;
+    --sidebar-foreground: 25 35% 18%;
+    --sidebar-primary: 25 76% 31%;
+    --sidebar-primary-foreground: 36 45% 97%;
+    --sidebar-accent: 60 56% 91%;
+    --sidebar-accent-foreground: 25 35% 18%;
+    --sidebar-border: 33 30% 85%;
+    --sidebar-ring: 43 74% 49%;
+  }
+
+  .dark {
+    --background: 25 35% 10%;
+    --foreground: 36 45% 96%;
+
+    --card: 25 35% 12%;
+    --card-foreground: 36 45% 96%;
+
+    --popover: 25 35% 12%;
+    --popover-foreground: 36 45% 96%;
+
+    --primary: 43 74% 49%; /* gold primary in dark */
+    --primary-foreground: 25 40% 12%;
+
+    --secondary: 96 21% 61%;
+    --secondary-foreground: 25 40% 12%;
+
+    --muted: 25 20% 20%;
+    --muted-foreground: 36 12% 75%;
+
+    --accent: 43 74% 49%;
+    --accent-foreground: 25 40% 12%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 36 45% 96%;
+
+    --border: 25 20% 22%;
+    --input: 25 20% 22%;
+    --ring: 43 74% 49%;
+
+    --sidebar-background: 25 35% 10%;
+    --sidebar-foreground: 36 45% 96%;
+    --sidebar-primary: 43 74% 49%;
+    --sidebar-primary-foreground: 25 40% 12%;
+    --sidebar-accent: 25 20% 20%;
+    --sidebar-accent-foreground: 36 45% 96%;
+    --sidebar-border: 25 20% 20%;
+    --sidebar-ring: 43 74% 49%;
+  }
+}
+
+@layer base {
+  *, *::before, *::after { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground antialiased; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial, sans-serif; }
+  h1, h2, h3, h4, h5, h6 { font-family: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif; }
+  ::selection { background: hsla(43,74%,49%,0.25); }
+}
+
+@layer components {
+  .gold-divider { @apply h-px w-24 bg-accent/60 rounded-full; box-shadow: 0 0 0 1px hsla(43,74%,49%,0.2), 0 6px 14px -6px hsla(25,76%,31%,0.2); }
+  .card-elevated { @apply bg-card/80 backdrop-blur rounded-xl shadow-soft border border-border; }
+  .btn-sage { @apply inline-flex items-center justify-center rounded-full bg-secondary text-secondary-foreground px-6 py-3 font-semibold shadow-soft hover:bg-secondary/90 transition-colors; }
+  .btn-gold { @apply inline-flex items-center justify-center rounded-full bg-accent text-accent-foreground px-6 py-3 font-semibold shadow-soft hover:bg-accent/90 transition-colors; }
+}
